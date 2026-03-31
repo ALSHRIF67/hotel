@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>إقامتك المثالية | حجز فنادق - أفضل الأسعار والغرف الفاخرة</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e9eef3 100%);
+      color: #1e2a3e;
+      line-height: 1.5;
+    }
+
+    :root {
+      --primary: #2c3e50;
+      --primary-dark: #1a2a3a;
+      --accent: #e67e22;
+      --accent-light: #f39c12;
+      --white: #ffffff;
+      --gray-light: #f8f9fa;
+      --gray-border: #e2e8f0;
+      --success: #27ae60;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 20px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .logo p {
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--primary);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .login-btn {
+      background: var(--primary);
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      transition: all 0.2s;
+    }
+
+    .login-btn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: 4rem 0;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-btn:hover {
+      background: #e67e22;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Room Cards Section */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      color: var(--primary);
+      border-right: 4px solid var(--accent);
+      padding-right: 1rem;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .room-card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .room-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .room-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .room-content {
+      padding: 1.5rem;
+    }
+
+    .room-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .room-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+
+    .room-price span {
+      font-size: 0.9rem;
+      font-weight: normal;
+      color: #666;
+    }
+
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .amenity {
+      background: var(--gray-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .amenity i {
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    .book-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .book-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Booking Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 28px;
+      max-width: 500px;
+      width: 90%;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--gray-border);
+      border-radius: 12px;
+      font-family: inherit;
+    }
+
+    .submit-booking {
+      background: var(--accent);
+      color: white;
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Login Modal */
+    .login-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* User Dashboard */
+    .dashboard {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100%;
+      background: white;
+      z-index: 1500;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .dashboard.open {
+      right: 0;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .reservation-item {
+      background: var(--gray-light);
+      padding: 1rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--success);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      z-index: 3000;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .dashboard {
+        width: 100%;
+        right: -100%;
+      }
+    }
+
+    .user-name {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .empty-reservations {
+      text-align: center;
+      color: #999;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-hotel"></i></div>
+      <div>
+        <h1>إقامتك المثالية</h1>
+        <p>أفضل الأسعار • حجز فوري</p>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#rooms">الغرف</a></li>
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#" id="userDashboardBtn">حجوزاتي</a></li>
+      <li><a href="#" id="loginNavBtn" class="login-btn"><i class="fas fa-user"></i> دخول</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>🌟 اكتشف إقامتك المثالية</h1>
+      <p>غرف مريحة، أسعار رائعة، وحجز إلكتروني سهل! سواء كانت رحلة نهاية أسبوع أو رحلة عمل، لدينا الغرفة المناسبة لك.</p>
+      <button class="cta-btn" id="heroBookBtn"><i class="fas fa-calendar-check"></i> احجز الآن <i class="fas fa-arrow-left"></i></button>
+    </div>
+  </section>
+
+  <!-- Rooms Section -->
+  <section id="rooms" class="section">
+    <div class="container">
+      <h2 class="section-title">🛏️ غرفنا الفاخرة</h2>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section" style="background: var(--gray-light);">
+    <div class="container">
+      <h2 class="section-title">✨ لماذا تختارنا؟</h2>
+      <div class="rooms-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+        <div style="text-align: center; padding: 2rem;"><i class="fas fa-camera" style="font-size: 3rem; color: var(--accent);"></i><h3>صور حقيقية</h3><p>صور واضحة لكل غرفة</p></div>
+        <div style="text-align: center; padding: 2rem;"><i class="fas fa-list-ul" style="font-size: 3rem; color: var(--accent);"></i><h3>تفاصيل كاملة</h3><p>جميع المرافق والتجهيزات</p></div>
+        <div style="text-align: center; padding: 2rem;"><i class="fas fa-lock" style="font-size: 3rem; color: var(--accent);"></i><h3>حجز آمن</h3><p>حجز سريع وآمن</p></div>
+        <div style="text-align: center; padding: 2rem;"><i class="fas fa-chart-line" style="font-size: 3rem; color: var(--accent);"></i><h3>تتبع الحجوزات</h3><p>تتبع حجوزاتك بسهولة</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>🏨 إقامتك المثالية | أفضل العروض والحجز الفوري</p>
+    <p style="margin-top: 1rem; opacity: 0.7;">&copy; 2025 جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+    <h3 style="margin-bottom: 1.5rem;">📝 حجز الغرفة</h3>
+    <form id="bookingForm">
+      <input type="hidden" id="bookingRoomId">
+      <input type="hidden" id="bookingRoomName">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="guestName" required placeholder="أدخل اسمك الكامل">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="guestEmail" required placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>تاريخ الوصول</label>
+        <input type="date" id="checkIn" required>
+      </div>
+      <div class="form-group">
+        <label>تاريخ المغادرة</label>
+        <input type="date" id="checkOut" required>
+      </div>
+      <div class="form-group">
+        <label>عدد الضيوف</label>
+        <select id="guests">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-booking">تأكيد الحجز <i class="fas fa-check"></i></button>
+    </form>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="login-modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+    <h3 style="margin-bottom: 1.5rem;">🔐 تسجيل الدخول</h3>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" required placeholder="البريد الإلكتروني">
+      </div>
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="loginName" required placeholder="اسم المستخدم">
+      </div>
+      <button type="submit" class="submit-booking">دخول <i class="fas fa-sign-in-alt"></i></button>
+    </form>
+    <p style="margin-top: 1rem; font-size: 0.8rem; color: #666;">💡 أدخل أي بريد واسم للدخول (تجريبي)</p>
+  </div>
+</div>
+
+<!-- User Dashboard -->
+<div id="dashboard" class="dashboard">
+  <div class="dashboard-header">
+    <h3><i class="fas fa-user-circle"></i> <span id="displayUserName">الزائر</span></h3>
+    <button onclick="closeDashboard()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+  </div>
+  <h4>📋 حجوزاتي</h4>
+  <div id="reservationsList"></div>
+  <button onclick="logoutUser()" style="width: 100%; margin-top: 2rem; background: #e74c3c; color: white; border: none; padding: 0.8rem; border-radius: 12px; cursor: pointer;">تسجيل خروج</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // Room Data
+  const rooms = [
+    { id: 1, name: "غرفة ديلوكس - اطلالة على المدينة", price: 450, image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=500&auto=format", amenities: ["واي فاي مجاني", "تلفاز بشاشة مسطحة", "مكيف هواء", "حمام خاص", "ميني بار"] },
+    { id: 2, name: "جناح executive - فاخر", price: 750, image: "https://images.unsplash.com/photo-1591088398332-8a7791972843?w=500&auto=format", amenities: ["واي فاي", "جاكوزي", "إطلالة بانورامية", "خدمة الغرف", "منطقة جلوس منفصلة"] },
+    { id: 3, name: "غرفة عائلية - واسعة", price: 550, image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=500&auto=format", amenities: ["سريرين كبيرين", "واي فاي", "مطبخ صغير", "تلفاز 55 بوصة", "منطقة لعب أطفال"] },
+    { id: 4, name: "غرفة قياسية - اقتصادية", price: 320, image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&auto=format", amenities: ["واي فاي", "تلفاز", "مكيف", "حمام داخلي"] },
+    { id: 5, name: "جناح رئاسي - فاخر جداً", price: 1200, image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=500&auto=format", amenities: ["غرفتين نوم", "صالة خاصة", "مطبخ متكامل", "جاكوزي", "خدمة كونسيرج"] },
+    { id: 6, name: "غرفة سوبريور - هادئة", price: 420, image: "https://images.unsplash.com/photo-1631049035181-d3f55f9e256c?w=500&auto=format", amenities: ["واي فاي فائق السرعة", "إطلالة حديقة", "تلفاز ذكي", "ميني بار مجاني"] }
+  ];
+
+  let currentUser = null;
+  let reservations = [];
+
+  // Load from localStorage
+  function loadData() {
+    const savedUser = localStorage.getItem('hotelUser');
+    const savedReservations = localStorage.getItem('hotelReservations');
+    if (savedUser) currentUser = JSON.parse(savedUser);
+    if (savedReservations) reservations = JSON.parse(savedReservations);
+    updateDashboard();
+  }
+
+  function saveUser() {
+    if (currentUser) localStorage.setItem('hotelUser', JSON.stringify(currentUser));
+    else localStorage.removeItem('hotelUser');
+    localStorage.setItem('hotelReservations', JSON.stringify(reservations));
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+  }
+
+  // Render Rooms
+  function renderRooms() {
+    const grid = document.getElementById('roomsGrid');
+    grid.innerHTML = rooms.map(room => `
+      <div class="room-card">
+        <img class="room-img" src="${room.image}" alt="${room.name}">
+        <div class="room-content">
+          <h3 class="room-title">${room.name}</h3>
+          <div class="room-price">${room.price} <span>جنيه / ليلة</span></div>
+          <div class="amenities">${room.amenities.map(a => `<span class="amenity"><i class="fas fa-check-circle"></i> ${a}</span>`).join('')}</div>
+          <button class="book-btn" onclick="openBookingModal(${room.id}, '${room.name}', ${room.price})"><i class="fas fa-calendar-plus"></i> احجز الآن</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Booking Modal
+  function openBookingModal(roomId, roomName, price) {
+    if (!currentUser) {
+      showToast('🔐 الرجاء تسجيل الدخول أولاً');
+      openLoginModal();
+      return;
+    }
+    document.getElementById('bookingRoomId').value = roomId;
+    document.getElementById('bookingRoomName').value = roomName;
+    document.getElementById('guestName').value = currentUser.name;
+    document.getElementById('guestEmail').value = currentUser.email;
+    document.getElementById('bookingModal').style.display = 'flex';
+  }
+
+  function closeBookingModal() {
+    document.getElementById('bookingModal').style.display = 'none';
+  }
+
+  // Login Modal
+  function openLoginModal() {
+    document.getElementById('loginModal').style.display = 'flex';
+  }
+
+  function closeLoginModal() {
+    document.getElementById('loginModal').style.display = 'none';
+  }
+
+  // Dashboard
+  function updateDashboard() {
+    const userNameSpan = document.getElementById('displayUserName');
+    const reservationsList = document.getElementById('reservationsList');
+    
+    if (currentUser) {
+      userNameSpan.textContent = currentUser.name;
+      const userReservations = reservations.filter(r => r.userEmail === currentUser.email);
+      if (userReservations.length === 0) {
+        reservationsList.innerHTML = '<div class="empty-reservations"><i class="fas fa-calendar-times"></i><p>لا توجد حجوزات حالياً</p></div>';
+      } else {
+        reservationsList.innerHTML = userReservations.map(res => `
+          <div class="reservation-item">
+            <strong>${res.roomName}</strong><br>
+            📅 ${res.checkIn} → ${res.checkOut}<br>
+            👥 ${res.guests} ضيوف | 💰 ${res.price} جنيه/ليلة<br>
+            <small style="color: var(--accent);">✅ مؤكد</small>
+          </div>
+        `).join('');
+      }
+    } else {
+      userNameSpan.textContent = 'زائر';
+      reservationsList.innerHTML = '<div class="empty-reservations"><i class="fas fa-sign-in-alt"></i><p>سجل الدخول لعرض حجوزاتك</p></div>';
+    }
+  }
+
+  function openDashboard() {
+    if (!currentUser) {
+      showToast('الرجاء تسجيل الدخول أولاً');
+      openLoginModal();
+      return;
+    }
+    updateDashboard();
+    document.getElementById('dashboard').classList.add('open');
+  }
+
+  function closeDashboard() {
+    document.getElementById('dashboard').classList.remove('open');
+  }
+
+  function logoutUser() {
+    currentUser = null;
+    saveUser();
+    updateDashboard();
+    closeDashboard();
+    showToast('تم تسجيل الخروج بنجاح');
+    updateLoginButton();
+  }
+
+  function updateLoginButton() {
+    const loginBtn = document.getElementById('loginNavBtn');
+    if (currentUser) {
+      loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.name.split(' ')[0]}`;
+      loginBtn.onclick = () => openDashboard();
+    } else {
+      loginBtn.innerHTML = `<i class="fas fa-user"></i> دخول`;
+      loginBtn.onclick = () => openLoginModal();
+    }
+  }
+
+  // Handle Booking Submit
+  document.getElementById('bookingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!currentUser) {
+      showToast('الرجاء تسجيل الدخول');
+      closeBookingModal();
+      openLoginModal();
+      return;
+    }
+    
+    const newReservation = {
+      id: Date.now(),
+      userEmail: currentUser.email,
+      roomId: parseInt(document.getElementById('bookingRoomId').value),
+      roomName: document.getElementById('bookingRoomName').value,
+      guestName: document.getElementById('guestName').value,
+      checkIn: document.getElementById('checkIn').value,
+      checkOut: document.getElementById('checkOut').value,
+      guests: document.getElementById('guests').value,
+      price: rooms.find(r => r.id === parseInt(document.getElementById('bookingRoomId').value))?.price || 0,
+      date: new Date().toLocaleDateString('ar-EG')
+    };
+    
+    reservations.push(newReservation);
+    saveUser();
+    closeBookingModal();
+    showToast(`✅ تم حجز ${newReservation.roomName} بنجاح!`);
+    updateDashboard();
+  });
+
+  // Handle Login
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const name = document.getElementById('loginName').value;
+    if (email && name) {
+      currentUser = { email, name };
+      saveUser();
+      closeLoginModal();
+      showToast(`مرحباً ${name}!`);
+      updateLoginButton();
+      updateDashboard();
+    }
+  });
+
+  // Event Listeners
+  document.getElementById('heroBookBtn').onclick = () => {
+    document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+  };
+  
+  document.getElementById('userDashboardBtn').onclick = (e) => {
+    e.preventDefault();
+    openDashboard();
+  };
+  
+  document.getElementById('loginNavBtn').onclick = () => {
+    if (currentUser) openDashboard();
+    else openLoginModal();
+  };
+
+  // Close modals on outside click
+  window.onclick = (e) => {
+    if (e.target === document.getElementById('bookingModal')) closeBookingModal();
+    if (e.target === document.getElementById('loginModal')) closeLoginModal();
+  };
+
+  // Initialize
+  renderRooms();
+  loadData();
+  updateLoginButton();
+</script>
+</body>
+</html>
